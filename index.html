@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Sistema de Votação - Eleição 2026">
+    <meta name="author" content="SR X e SRA Y">
+    <meta charset="utf-8">
+
+    <title>Eleições 2024 - Gestão de Condominio</title>
+
+    <!--Bootstrap-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+        integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+
+<body>
+    <header>
+        <h1>Voto para Melhor Aluno do Curso de ADS</h1>
+    </header>
+    <div class="container">
+        <div class="inicio">
+            <div class="row">
+                <div class="col-lg-5 col-md-4 col-sm-8">
+                    <h1>Eleições 2026</h1>
+                    <p>O futuro está em suas mãos!</p>
+                    <a href="#urna-votacao"><button type="button" class="btn-inicio">Vote</button></a>
+                </div>
+                <div class="E.E.BrasilioMachado">
+                    <img src="img/imagemlogo.jpeg" alt="Eleições 2025" >  
+                </div>
+            </div>
+        </div>
+
+        <div id="candidatos">
+            <h1>Conheça os Candidatos</h1>
+            <div class="row">
+                <div class="col-lg-3 col-md-2">
+                    <figure>
+                        <img src="img/joãopitango.jpeg" class="imagem1"width="100%" >
+                        <figcaption>Para votar em João Pitango digite 1.</figcaption>
+                    </figure>
+                </div>
+                <div class="col-lg-3 col-md-2">
+                    <figure>
+                        <img src="img/japayuna.jpeg" class="imagem2" width="100%">
+                        <figcaption>Para votar em Japa Yuna digite 2.</figcaption>
+                    </figure>
+                </div>
+                <div class="col-lg-3 col-md-2">
+                    <figure>
+                        <img src="img/thetheumontovani.jpeg" class="imagem3"  width="100%">
+                        <figcaption>Para votar em Thetheu Montovani digite 3.</figcaption>
+                    </figure>
+                </div>
+                <div class="col-lg-3 col-md-2">
+                    <figure>
+                        <img src="img/lucasmotinha.jpeg" class="imagem4" width="100%">
+                        <figcaption>Para votar em  Lucas Motinha digite 4.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <div id="urna-votacao">
+            <h1>Vote Agora</h1>
+            <p class="text-muted text-center">Digite o número do seu candidato e aperte confirmar</p>
+            <div class="row">
+                <div class="col-lg-5 col-md-4 col-sm-8 tela-urna">
+                    <p>Número:</p>
+                    <form name="votacao">
+                        <input size="1" id="campo" value="" maxlength="1" type="text" readonly="readonly" />
+                    </form>
+                </div>
+                <div class="col-lg-5 col-md-4 col-sm-8 teclado">
+                    <h2>Vote aqui</h2>
+                    <button class="btn btn-dark btn-lg" onclick="inserir(1)">1</button>
+                    <button class="btn btn-dark btn-lg" onclick="inserir(2)">2</button>
+                    <button class="btn btn-dark btn-lg" onclick="inserir(3)">3</button>
+                    <button class="btn btn-dark btn-lg" onclick="inserir(4)">4</button>
+                    <button class="btn btn-danger btn-lg" onclick="inserir(5)">Nulo</button>
+                    <button class="btn btn-light btn-lg" onclick="inserir(6)">Branco</button>
+                    <div>
+                        <button class="btn btn-warning btn-lg" onclick="corrige()">CORRIGE</button>
+                        <button class="btn btn-success btn-lg" onclick="votar()">CONFIRMA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-left: 10%;">
+                <div class="col-lg-5 col-md-4 col-sm-8">
+                    <a href="resultado.html" data-toggle="modal" data-target="#modalResultado">
+                        <button type="button" class="btn-resultado" onclick="resultado();">
+                            Resultado
+                        </button>
+                    </a>
+                </div>
+                <div class="col-lg-5 col-md-4 col-sm-8 ">
+                    <a href="#candidatos"><button type="button" class="btn-inicio">Candidatos</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modalResultado" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Eleições 2026 - Resultado</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <table class="table table-bordered">
+                        <thead class="thead-dark">
+                            <tr class="text-center">
+                                <th scope="col">#</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Votos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-light">
+                                <th scope="row">1</th>
+                                <td>João Pitango</td>
+                                <td>
+                                    <p id="c1">
+                                    </p>
+                                </td>
+                            </tr>
+                            <tr class="bg-light">
+                                <th scope="row">2</th>
+                                <td>Japa Yuna</td>
+                                <td id="c2"></td>
+                            </tr>
+                            <tr class="bg-light">
+                                <th scope="row">3</th>
+                                <td>Thetheu Montovani</td>
+                                <td id="c3"></td>
+                            </tr>
+                            <tr class="bg-light">
+                                <th scope="row">4</th>
+                                <td>Lucas Motinha</td>
+                                <td id="c4"></td>
+                            </tr>
+                            <tr class="bg-danger text-white">
+                                <th scope="row">5</th>
+                                <td>Nulos</td>
+                                <td id="nulo"></td>
+                            </tr>
+                            <tr class="bg-light">
+                                <th scope="row">6</th>
+                                <td>Brancos</td>
+                                <td id="branco"></td>
+                            </tr>
+                            <tr class="bg-primary text-white">
+                                <th scope="row">7</th>
+                                <td>Total</td>
+                                <td id="total"></td>
+
+                            </tr>
+                            <tr class="bg-warning">
+                                <th scope="row">8</th>
+                                <td>Percentual de votos brancos e nulos</td>
+                                <td id="percentual"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pb-4 pt-4">
+        <h5>&copy E.E.BrasilioMachado - Eleições 2025</h5>
+        <h5>Desenvolvido por alunos do Brasilio Machado</h5>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
+        crossorigin="anonymous"></script>
+    <script src="js/index.js" type="text/javascript"></script>
+	
+	<script>
+        var candidato1 = 0, candidato2 = 0, candidato3 = 0, candidato4 = 0;
+        var nulo = 0, branco = 0, totalVotos = 0, porcentagem = 0;
+
+        function inserir(valor) {
+            var campo = document.getElementById("campo");
+            // Se for 5 ou 6, insere direto (conforme sua lógica anterior)
+            if (valor == 5 || valor == 6) {
+                campo.value = valor;
+            } else {
+                campo.value = valor;
+            }
+        }
+
+        function corrige() {
+            document.getElementById("campo").value = "";
+        }
+
+        function votar() {
+            var valorVoto = document.getElementById("campo").value;
+            
+            if (valorVoto == "") {
+                alert("Por favor, digite um número!");
+                return;
+            }
+
+            if (valorVoto == "1") {
+                candidato1++;
+                alert("Voto em João Pitango computado!");
+            } else if (valorVoto == "2") {
+                candidato2++;
+                alert("Voto em Japa Yuna computado!");
+            } else if (valorVoto == "3") {
+                candidato3++;
+                alert("Voto em Thetheu Montovani computado!");
+            } else if (valorVoto == "4") {
+                candidato4++;
+                alert("Voto em Lucas Motinha computado!");
+            } else if (valorVoto == "5") {
+                nulo++;
+                alert("Voto Nulo computado!");
+            } else if (valorVoto == "6") {
+                branco++;
+                alert("Voto em Branco computado!");
+            }
+
+            totalVotos = candidato1 + candidato2 + candidato3 + candidato4 + nulo + branco;
+            porcentagem = ((nulo + branco) * 100 / totalVotos).toFixed(2);
+            corrige();
+        }
+
+        function resultado() {
+            document.getElementById("c1").innerHTML = candidato1;
+            document.getElementById("c2").innerHTML = candidato2;
+            document.getElementById("c3").innerHTML = candidato3;
+            document.getElementById("c4").innerHTML = candidato4;
+            document.getElementById("nulo").innerHTML = nulo;
+            document.getElementById("branco").innerHTML = branco;
+            document.getElementById("total").innerHTML = totalVotos;
+            document.getElementById("percentual").innerHTML = (porcentagem || 0) + "%";
+        }
+    </script>
+</body>
+</html>
